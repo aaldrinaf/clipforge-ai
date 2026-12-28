@@ -49,7 +49,20 @@ After changing a migration, run `npm run db:reset` (this wipes local data) and `
 1. `npx supabase link`, then `npx supabase db push`.
 2. In Authentication, set the site URL and add `https://your-domain/**` to the redirect URLs.
 3. In Storage settings, raise the global file size limit. It caps uploads even though the bucket allows 2 GB, and Free projects can't go above 50 MB.
-4. Set the variables from both `.env.example` files. The worker needs a machine that stays on, not a serverless function.
+4. In Authentication, add your own SMTP service before inviting anyone. Supabase's built-in email only reaches members of your Supabase organization, about 2 messages an hour.
+5. Deploy the two services below. The worker needs a machine that stays on, not a serverless function.
+
+## Putting it online
+
+Each service has its own Dockerfile, built from the repository root. They run on any host that takes Dockerfiles, such as Railway:
+
+| Service | Dockerfile | Variables | Needs |
+| --- | --- | --- | --- |
+| Website | `web/Dockerfile` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` (both also while building), `SITE_URL` | 512 MB of memory and a public address |
+| Worker | `worker/Dockerfile` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, optional `OPENAI_API_KEY` | At least 2 GB of memory, no public address |
+
+On Railway, make two services from the same repository and set `RAILWAY_DOCKERFILE_PATH` to the Dockerfile in each one.
+Never give the website the service-role key.
 
 ## Credits and licenses
 
