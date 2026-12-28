@@ -1,0 +1,35 @@
+{
+  "name": "clipforge-ai",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "web",
+    "worker",
+    "tests"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "supabase": "^3.8.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "worker": "npm run dev -w worker",
+    "build": "npm run build -w web",
+    "setup:transcription": "bash worker/scripts/setup-transcription.sh",
+    "db:start": "supabase start",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types --lang typescript > shared/src/database.types.ts",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run build && playwright test -c tests/playwright.config.ts"
+  }
+}
