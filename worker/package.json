@@ -14,7 +14,9 @@
     "@supabase/supabase-js": "^2.121.0",
     "openai": "^7.82.1",
     "sherpa-onnx-node": "^2.0.4",
+    "tar": "^8.2.3",
     "tsx": "^4.23.16",
+    "unbzip2-stream": "^1.4.3",
     "zod": "^4.6.7"
   }
 }

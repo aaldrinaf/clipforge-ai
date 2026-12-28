@@ -5,7 +5,7 @@ Turns long videos into vertical clips: upload, transcribe, pick moments, render 
 ## Run it on your computer
 
 You need Node.js 22 or newer, Docker, and FFmpeg (with FFprobe) on your PATH.
-On Windows, run everything inside WSL2, because the setup script uses bash.
+On Windows, install FFmpeg with `winget install Gyan.FFmpeg`. If PowerShell blocks `npm`, type `npm.cmd` instead.
 
 ```bash
 npm install
@@ -48,7 +48,7 @@ After changing a migration, run `npm run db:reset` (this wipes local data) and `
 
 1. `npx supabase link`, then `npx supabase db push`.
 2. In Authentication, set the site URL and add `https://your-domain/**` to the redirect URLs.
-3. In Storage settings, raise the global file size limit. It caps uploads even though the bucket allows 2 GB, and free projects have a low cap.
+3. In Storage settings, raise the global file size limit. It caps uploads even though the bucket allows 2 GB, and Free projects can't go above 50 MB.
 4. Set the variables from both `.env.example` files. The worker needs a machine that stays on, not a serverless function.
 
 ## Credits and licenses

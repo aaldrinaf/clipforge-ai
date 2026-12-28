@@ -23,7 +23,7 @@
     "dev": "npm run dev -w web",
     "worker": "npm run dev -w worker",
     "build": "npm run build -w web",
-    "setup:transcription": "bash worker/scripts/setup-transcription.sh",
+    "setup:transcription": "node worker/scripts/setup-transcription.mjs",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types --lang typescript > shared/src/database.types.ts",

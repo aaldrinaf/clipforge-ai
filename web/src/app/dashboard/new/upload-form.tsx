@@ -135,11 +135,17 @@ export function UploadForm({ credits }: { credits: number }) {
       const done = await finalizeUpload(project.data.projectId);
       if (!done.ok) throw new Error(done.error);
       router.push(`/dashboard/projects/${project.data.projectId}`);
-    } catch {
+    } catch (cause) {
       if (state.canceled) return;
       await discard();
       setPhase("idle");
-      setError("The upload didn't finish. Check your connection and try again.");
+      // Supabase projects have their own size cap, which can be lower than the app's.
+      const tooLarge = cause instanceof tus.DetailedError && cause.originalResponse?.getStatus() === 413;
+      setError(
+        tooLarge
+          ? `This file is ${formatBytes(file.size)}, which is over the storage limit. Try a smaller video.`
+          : "The upload didn't finish. Check your connection and try again.",
+      );
     }
   }
 
